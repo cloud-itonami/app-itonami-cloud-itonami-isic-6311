@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-6311
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.marketdataaggregationhosting.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-6311")
+  (:iri-base "https://itonami.cloud/ns/market-data-aggregation-hosting#")
+
+  (class :market-data-aggregation-hosting/MarketDataInstrument
+    (:extends [:kotoba/Resource])
+    (:implements [:market-data-aggregation-hosting/DomainGovernedArtifact])
+    (:primary-key :market-data-aggregation-hosting/entityId)
+    (:required [:market-data-aggregation-hosting/entityId :market-data-aggregation-hosting/tickerSymbol :market-data-aggregation-hosting/assetClass :market-data-aggregation-hosting/isHalted :market-data-aggregation-hosting/confidenceFloor :market-data-aggregation-hosting/lastUpdated])
+    (:invariant "No QuoteRecord may be published unless all seven governor checks pass; halted-instrument-gate always escalates regardless of confidence.")
+    (:meaning "Policy enforcement layer that gates every quote publication through seven sequential checks before appending to the audit ledger."))
+
+  (class :market-data-aggregation-hosting/DataFeedSource
+    (:extends [:kotoba/Resource])
+    (:implements [:market-data-aggregation-hosting/DomainGovernedArtifact])
+    (:primary-key :market-data-aggregation-hosting/entityId)
+    (:required [:market-data-aggregation-hosting/entityId :market-data-aggregation-hosting/sourceName :market-data-aggregation-hosting/sourceType :market-data-aggregation-hosting/isActive :market-data-aggregation-hosting/licenseExpiry :market-data-aggregation-hosting/assetClassCoverage])
+    (:invariant "A licensedOperatorFeed source with isActive=false or an expired licenseExpiry must be rejected before any quote is produced.")
+    (:meaning "Validates that licensed-operator feeds have an ACTIVE, asset-class-covering feed license before accepting their data."))
+
+  (class :market-data-aggregation-hosting/QuoteRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:market-data-aggregation-hosting/DomainGovernedArtifact])
+    (:primary-key :market-data-aggregation-hosting/entityId)
+    (:required [:market-data-aggregation-hosting/entityId :market-data-aggregation-hosting/instrumentId :market-data-aggregation-hosting/bidPrice :market-data-aggregation-hosting/askPrice :market-data-aggregation-hosting/lastPrice :market-data-aggregation-hosting/confidenceScore :market-data-aggregation-hosting/sourceCount])
+    (:invariant "A CorrectionRequest with status='pending' must transition to 'escalated' and cannot reach 'resolved' without an AuditLedgerEntry recording a")
+    (:meaning "Ensures that correction requests are never resolved by automation and always require human operator review."))
+
+  (class :market-data-aggregation-hosting/DisclosureContract
+    (:extends [:kotoba/Resource])
+    (:implements [:market-data-aggregation-hosting/DomainGovernedArtifact])
+    (:primary-key :market-data-aggregation-hosting/entityId)
+    (:required [:market-data-aggregation-hosting/entityId :market-data-aggregation-hosting/subscriberTier :market-data-aggregation-hosting/allowedAssetClasses :market-data-aggregation-hosting/disclosureLevel :market-data-aggregation-hosting/isActive :market-data-aggregation-hosting/effectiveFrom :market-data-aggregation-hosting/effectiveTo])
+    (:invariant "AuditLedgerEntry records are append-only; once written, no field may be modified or deleted.")
+    (:meaning "Immutable audit trail backed by marketdata.store/ledger + append-ledger! that records every governance decision and data mutation."))
+
+  (class :market-data-aggregation-hosting/AuditLedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:market-data-aggregation-hosting/DomainGovernedArtifact])
+    (:primary-key :market-data-aggregation-hosting/entityId)
+    (:required [:market-data-aggregation-hosting/entityId :market-data-aggregation-hosting/actionType :market-data-aggregation-hosting/actorIdentity :market-data-aggregation-hosting/decisionOutcome :market-data-aggregation-hosting/rationale :market-data-aggregation-hosting/recordedAt])
+    (:invariant "A crypto QuoteRecord must have sourceCount >= 2 from distinct venues; a single-source crypto quote must be rejected.")
+    (:meaning "Aggregation logic that computes a fail-closed median price across multiple crypto venues (four exchange public APIs + Uniswap v3 on-chain) w"))
+
+  (class :market-data-aggregation-hosting/CorrectionRequest
+    (:extends [:kotoba/Resource])
+    (:implements [:market-data-aggregation-hosting/DomainGovernedArtifact])
+    (:primary-key :market-data-aggregation-hosting/entityId)
+    (:required [:market-data-aggregation-hosting/entityId :market-data-aggregation-hosting/targetQuoteId :market-data-aggregation-hosting/requestedBy :market-data-aggregation-hosting/reason :market-data-aggregation-hosting/status :market-data-aggregation-hosting/submittedAt])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A request to correct or retract a published quote record, which must always be escalated to a human operator and never auto-resolved."))
+
+  (relation :market-data-aggregation-hosting/instrumentHasQuotes
+    (:from :market-data-aggregation-hosting/MarketDataInstrument)
+    (:to :market-data-aggregation-hosting/QuoteRecord)
+    (:foreign-key :market-data-aggregation-hosting/entityId))
+
+  (relation :market-data-aggregation-hosting/feedSourceSuppliesInstrument
+    (:from :market-data-aggregation-hosting/DataFeedSource)
+    (:to :market-data-aggregation-hosting/MarketDataInstrument)
+    (:foreign-key :market-data-aggregation-hosting/entityId))
+
+  (relation :market-data-aggregation-hosting/disclosureContractCoversInstrument
+    (:from :market-data-aggregation-hosting/DisclosureContract)
+    (:to :market-data-aggregation-hosting/MarketDataInstrument)
+    (:foreign-key :market-data-aggregation-hosting/entityId))
+
+  (relation :market-data-aggregation-hosting/quoteRecordHasAuditEntry
+    (:from :market-data-aggregation-hosting/QuoteRecord)
+    (:to :market-data-aggregation-hosting/AuditLedgerEntry)
+    (:foreign-key :market-data-aggregation-hosting/entityId))
+
+  (relation :market-data-aggregation-hosting/correctionRequestTargetsQuote
+    (:from :market-data-aggregation-hosting/CorrectionRequest)
+    (:to :market-data-aggregation-hosting/QuoteRecord)
+    (:foreign-key :market-data-aggregation-hosting/entityId))
+
+  (action :market-data-aggregation-hosting/publish-aggregated-quote
+    (:target :market-data-aggregation-hosting/QuoteRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new QuoteRecord by running the seven-check governor pipeline (rbac, tolerance-gate, source-provenance-gate, licensed-disclosure, confidence-floor, halted-instrument-gate,"))
+
+  (action :market-data-aggregation-hosting/halt-instrument
+    (:target :market-data-aggregation-hosting/MarketDataInstrument)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Sets isHalted=true on the target instrument, blocking all new quote publication until manually cleared. Always escalates regardless of confidence score."))
+
+  (action :market-data-aggregation-hosting/submit-correction-request
+    (:target :market-data-aggregation-hosting/CorrectionRequest)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a CorrectionRequest linked to a QuoteRecord. This action always sets status to 'escalated' — correction requests are never auto-resolved per policy."))
+
+  (action :market-data-aggregation-hosting/activate-disclosure-contract
+    (:target :market-data-aggregation-hosting/DisclosureContract)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Sets isActive=true on the contract after verifying that the subscriber tier and allowed asset classes are consistent with the operator's feed licenses."))
+
+  (action :market-data-aggregation-hosting/deactivate-feed-source
+    (:target :market-data-aggregation-hosting/DataFeedSource)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Sets isActive=false on the feed source, removing it from the aggregation pipeline. Triggers an audit ledger entry with rationale."))
+
+)
