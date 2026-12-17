@@ -1,11 +1,33 @@
 export const REPO_FULL_NAME = "cloud-itonami/app-itonami-cloud-itonami-isic-6311" as const;
 export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-631-v1" as const;
-export const ONTOLOGY_NAMESPACE = "cloud.itonami.marketdataaggregationhosting" as const;
+export const ONTOLOGY_NAMESPACE = "cloud.itonami.isic6311" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiCloudItonamiIsic6311" as const;
-export const ONTOLOGY_DISPLAY_NAME = "Multi-Asset Market Data Aggregation & Hosting" as const;
-export const ONTOLOGY_SUMMARY = "Ontology for ISIC Rev.4 6311 — collecting, holding, and serving multi-asset market-data feeds across equities, FX, commodities, crypto, and real-estate indices under tiered disclosure contracts." as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
-export const SDK_PACKAGE_NAME = "@itonami/market-data-aggregation-hosting-osdk/1" as const;
+export const ONTOLOGY_DISPLAY_NAME = "ISIC-6311 Canonical Taxonomy" as const;
+export const ONTOLOGY_SUMMARY = "ISIC-6311: cloud-itonami-isic-6311" as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "confirmed" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.BunruiTaikeiScheme" as const;
+export const CANONICAL_PARENT_INTERFACE = "oac.SangyoKeizaiBunrui" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.BunruiTaikeiScheme)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "isic6311ToRepositoryAnchor",
+    "fromObject": "Isic6311SchemeEntry",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "isic6311ToCanonicalParent",
+    "fromObject": "Isic6311SchemeEntry",
+    "targetObject": "oac.BunruiTaikeiScheme",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 12 as const;
+export const SDK_PACKAGE_NAME = "@itonami/isic-6311-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
 export const RESERVED_YATAVERSE_PORT = 8788 as const;
@@ -17,33 +39,23 @@ export const GOVERNANCE_STATUSES = ["admitted", "passed", "recorded", "blocked"]
 export type GovernanceStatus = (typeof GOVERNANCE_STATUSES)[number];
 
 export const OBJECT_TYPE_PRIMARY_KEYS = {
-  "MarketDataInstrument": "entityId",
-  "DataFeedSource": "entityId",
-  "QuoteRecord": "entityId",
-  "DisclosureContract": "entityId",
-  "AuditLedgerEntry": "entityId",
-  "CorrectionRequest": "entityId"
+  "Isic6311SchemeEntry": "schemeEntryId",
+  "Isic6311ConceptNode": "conceptNodeId",
+  "Isic6311CrosswalkEdge": "crosswalkEdgeId",
+  "Isic6311Receipt": "receiptId"
 } as const;
 export const ACTION_BINDINGS = {
-  "publish-aggregated-quote": {
-    "objectType": "QuoteRecord",
-    "primaryKey": "entityId"
+  "confirm-taxonomy-scheme": {
+    "objectType": "Isic6311SchemeEntry",
+    "primaryKey": "schemeEntryId"
   },
-  "halt-instrument": {
-    "objectType": "MarketDataInstrument",
-    "primaryKey": "entityId"
+  "register-concept-node": {
+    "objectType": "Isic6311ConceptNode",
+    "primaryKey": "conceptNodeId"
   },
-  "submit-correction-request": {
-    "objectType": "CorrectionRequest",
-    "primaryKey": "entityId"
-  },
-  "activate-disclosure-contract": {
-    "objectType": "DisclosureContract",
-    "primaryKey": "entityId"
-  },
-  "deactivate-feed-source": {
-    "objectType": "DataFeedSource",
-    "primaryKey": "entityId"
+  "record-crosswalk-edge": {
+    "objectType": "Isic6311CrosswalkEdge",
+    "primaryKey": "crosswalkEdgeId"
   }
 } as const;
 export type ActionApiName = keyof typeof ACTION_BINDINGS;

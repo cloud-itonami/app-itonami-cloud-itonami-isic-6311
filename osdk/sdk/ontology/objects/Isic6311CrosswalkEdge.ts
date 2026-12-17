@@ -1,9 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { QuoteRecord } from './QuoteRecord.js';
-import type { DataFeedSource } from './DataFeedSource.js';
-import type { DisclosureContract } from './DisclosureContract.js';
+import type { Isic6311ConceptNode } from './Isic6311ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,40 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace MarketDataInstrument {
+export namespace Isic6311CrosswalkEdge {
   export type PropertyKeys =
-    | 'assetClass'
-    | 'confidenceFloor'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isHalted'
-    | 'lastUpdated'
-    | 'tickerSymbol'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly coveringContract: $SingleLinkAccessor<DisclosureContract>;
-    readonly quotes: QuoteRecord.ObjectSet;
-    readonly supplyingSource: $SingleLinkAccessor<DataFeedSource>;
+    readonly sourceConcept: $SingleLinkAccessor<Isic6311ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AssetClass'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly assetClass: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ConfidenceFloor'
+     *   display name: 'ConceptNodeId'
      */
-    readonly confidenceFloor: $PropType['double'] | undefined;
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -60,15 +58,15 @@ export namespace MarketDataInstrument {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
+     *   display name: 'EgressPermitted'
      */
-    readonly entityId: $PropType['string'];
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -84,21 +82,33 @@ export namespace MarketDataInstrument {
     /**
      *   property status: active
      *
-     *   display name: 'IsHalted'
+     *   display name: 'MappingRelation'
      */
-    readonly isHalted: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastUpdated'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lastUpdated: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TickerSymbol'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly tickerSymbol: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetConceptCode'
+     */
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -114,35 +124,35 @@ export namespace MarketDataInstrument {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<MarketDataInstrument, MarketDataInstrument.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic6311CrosswalkEdge, Isic6311CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof MarketDataInstrument.Props = keyof MarketDataInstrument.Props,
-  > = $Osdk.Instance<MarketDataInstrument, OPTIONS, K>;
+    K extends keyof Isic6311CrosswalkEdge.Props = keyof Isic6311CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isic6311CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof MarketDataInstrument.Props = keyof MarketDataInstrument.Props,
+    K extends keyof Isic6311CrosswalkEdge.Props = keyof Isic6311CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface MarketDataInstrument extends $ObjectTypeDefinition {
+export interface Isic6311CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'MarketDataInstrument';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic6311CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: MarketDataInstrument.ObjectSet;
-    props: MarketDataInstrument.Props;
-    linksType: MarketDataInstrument.Links;
-    strictProps: MarketDataInstrument.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'MarketDataInstrument';
-    description: 'A tradable financial instrument tracked across asset classes (equity, FX, commodity, crypto, real-estate index) with lifecycle state and confidence-floor metadata.';
-    displayName: 'Market Data Instrument';
+    objectSet: Isic6311CrosswalkEdge.ObjectSet;
+    props: Isic6311CrosswalkEdge.Props;
+    linksType: Isic6311CrosswalkEdge.Links;
+    strictProps: Isic6311CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isic6311CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISIC-6311 concepts to external registries.';
+    displayName: 'ISIC-6311 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -150,32 +160,30 @@ export interface MarketDataInstrument extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      coveringContract: $ObjectMetadata.Link<DisclosureContract, false>;
-      quotes: $ObjectMetadata.Link<QuoteRecord, true>;
-      supplyingSource: $ObjectMetadata.Link<DataFeedSource, false>;
+      sourceConcept: $ObjectMetadata.Link<Isic6311ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AssetClass'
+       *   display name: 'CanonicalTargetId'
        */
-      assetClass: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ConfidenceFloor'
+       *   display name: 'ConceptNodeId'
        */
-      confidenceFloor: $PropertyDef<'double', 'nullable', 'single'>;
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -185,15 +193,15 @@ export interface MarketDataInstrument extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'CrosswalkEdgeId'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
+       *   display name: 'EgressPermitted'
        */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -209,21 +217,33 @@ export interface MarketDataInstrument extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsHalted'
+       *   display name: 'MappingRelation'
        */
-      isHalted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastUpdated'
+       *   display name: 'OntologyVerificationState'
        */
-      lastUpdated: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TickerSymbol'
+       *   display name: 'RepositoryAnchorId'
        */
-      tickerSymbol: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetConceptCode'
+       */
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -237,21 +257,21 @@ export interface MarketDataInstrument extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.MarketDataInstrument';
+    rid: 'ri.Isic6311CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const MarketDataInstrument = {
+export const Isic6311CrosswalkEdge = {
   type: 'object',
-  apiName: 'MarketDataInstrument',
+  apiName: 'Isic6311CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.MarketDataInstrument',
+    rid: 'ri.Isic6311CrosswalkEdge',
   },
-} satisfies MarketDataInstrument & { internalDoNotUseMetadata: { rid: string } } as MarketDataInstrument;
+} satisfies Isic6311CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isic6311CrosswalkEdge;

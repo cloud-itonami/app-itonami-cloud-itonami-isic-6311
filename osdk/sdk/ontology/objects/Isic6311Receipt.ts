@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { MarketDataInstrument } from './MarketDataInstrument.js';
+import type { Isic6311SchemeEntry } from './Isic6311SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,32 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace DataFeedSource {
+export namespace Isic6311Receipt {
   export type PropertyKeys =
-    | 'assetClassCoverage'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isActive'
-    | 'licenseExpiry'
-    | 'sourceName'
-    | 'sourceType'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly suppliedInstruments: MarketDataInstrument.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isic6311SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AssetClassCoverage'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly assetClassCoverage: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -56,12 +58,6 @@ export namespace DataFeedSource {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -74,27 +70,39 @@ export namespace DataFeedSource {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LicenseExpiry'
+     *   display name: 'ReceiptId'
      */
-    readonly licenseExpiry: $PropType['timestamp'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'SourceName'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly sourceName: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SourceType'
+     *   display name: 'RootCid'
      */
-    readonly sourceType: $PropType['string'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -107,38 +115,44 @@ export namespace DataFeedSource {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<DataFeedSource, DataFeedSource.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic6311Receipt, Isic6311Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof DataFeedSource.Props = keyof DataFeedSource.Props,
-  > = $Osdk.Instance<DataFeedSource, OPTIONS, K>;
+    K extends keyof Isic6311Receipt.Props = keyof Isic6311Receipt.Props,
+  > = $Osdk.Instance<Isic6311Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof DataFeedSource.Props = keyof DataFeedSource.Props,
+    K extends keyof Isic6311Receipt.Props = keyof Isic6311Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface DataFeedSource extends $ObjectTypeDefinition {
+export interface Isic6311Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'DataFeedSource';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic6311Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: DataFeedSource.ObjectSet;
-    props: DataFeedSource.Props;
-    linksType: DataFeedSource.Links;
-    strictProps: DataFeedSource.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'DataFeedSource';
-    description: 'An upstream data provider or venue (licensed operator feed, exchange public API, or on-chain protocol) that supplies raw price/quote data.';
-    displayName: 'Data Feed Source';
+    objectSet: Isic6311Receipt.ObjectSet;
+    props: Isic6311Receipt.Props;
+    linksType: Isic6311Receipt.Links;
+    strictProps: Isic6311Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic6311Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-6311.';
+    displayName: 'ISIC-6311 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,24 +160,24 @@ export interface DataFeedSource extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      suppliedInstruments: $ObjectMetadata.Link<MarketDataInstrument, true>;
+      schemeEntry: $ObjectMetadata.Link<Isic6311SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AssetClassCoverage'
+       *   display name: 'CanonicalTargetId'
        */
-      assetClassCoverage: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -179,12 +193,6 @@ export interface DataFeedSource extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -197,27 +205,39 @@ export interface DataFeedSource extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'OntologyVerificationState'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LicenseExpiry'
+       *   display name: 'ReceiptId'
        */
-      licenseExpiry: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SourceName'
+       *   display name: 'RepositoryAnchorId'
        */
-      sourceName: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SourceType'
+       *   display name: 'RootCid'
        */
-      sourceType: $PropertyDef<'string', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -230,22 +250,28 @@ export interface DataFeedSource extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.DataFeedSource';
+    rid: 'ri.Isic6311Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const DataFeedSource = {
+export const Isic6311Receipt = {
   type: 'object',
-  apiName: 'DataFeedSource',
+  apiName: 'Isic6311Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.DataFeedSource',
+    rid: 'ri.Isic6311Receipt',
   },
-} satisfies DataFeedSource & { internalDoNotUseMetadata: { rid: string } } as DataFeedSource;
+} satisfies Isic6311Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic6311Receipt;

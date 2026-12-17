@@ -8,26 +8,32 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace publishAggregatedQuote {
+export namespace registerConceptNode {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    askPrice: {
-      displayName: 'AskPrice';
+    canonicalLabel: {
+      displayName: 'CanonicalLabel';
       multiplicity: false;
       nullable: false;
-      type: 'double';
+      type: 'string';
     };
-    bidPrice: {
-      displayName: 'BidPrice';
-      multiplicity: false;
-      nullable: false;
-      type: 'double';
-    };
-    confidenceScore: {
-      displayName: 'ConfidenceScore';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
-      type: 'double';
+      type: 'string';
+    };
+    classificationCode: {
+      displayName: 'ClassificationCode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    conceptNodeId: {
+      displayName: 'ConceptNodeId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -41,12 +47,6 @@ export namespace publishAggregatedQuote {
       nullable: false;
       type: 'boolean';
     };
-    entityId: {
-      displayName: 'EntityId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
     executionMode: {
       displayName: 'ExecutionMode';
       multiplicity: false;
@@ -59,23 +59,35 @@ export namespace publishAggregatedQuote {
       nullable: false;
       type: 'string';
     };
-    instrumentId: {
-      displayName: 'InstrumentId';
+    hierarchyDepth: {
+      displayName: 'HierarchyDepth';
       multiplicity: false;
       nullable: false;
+      type: 'integer';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
-    lastPrice: {
-      displayName: 'LastPrice';
+    parentConceptCode: {
+      displayName: 'ParentConceptCode';
       multiplicity: false;
       nullable: true;
-      type: 'double';
+      type: 'string';
     };
-    sourceCount: {
-      displayName: 'SourceCount';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
-      type: 'integer';
+      type: 'string';
+    };
+    schemeEntryId: {
+      displayName: 'SchemeEntryId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -92,30 +104,34 @@ export namespace publishAggregatedQuote {
   };
 
   /**
-   * Creates a new QuoteRecord by running the seven-check governor pipeline (rbac, tolerance-gate, source-provenance-gate, licensed-disclosure, confidence-floor, halted-instrument-gate,
+   * Deterministically register a ISIC-6311 concept node from the official codebook.
    */
   export interface Params {
-    readonly askPrice: ActionParam.PrimitiveType<'double'>;
+    readonly canonicalLabel: ActionParam.PrimitiveType<'string'>;
 
-    readonly bidPrice: ActionParam.PrimitiveType<'double'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly confidenceScore?: ActionParam.PrimitiveType<'double'> | null;
+    readonly classificationCode: ActionParam.PrimitiveType<'string'>;
+
+    readonly conceptNodeId: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly entityId: ActionParam.PrimitiveType<'string'>;
-
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly instrumentId: ActionParam.PrimitiveType<'string'>;
+    readonly hierarchyDepth: ActionParam.PrimitiveType<'integer'>;
 
-    readonly lastPrice?: ActionParam.PrimitiveType<'double'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly sourceCount?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly parentConceptCode?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly schemeEntryId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,69 +141,71 @@ export namespace publishAggregatedQuote {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Creates a new QuoteRecord by running the seven-check governor pipeline (rbac, tolerance-gate, source-provenance-gate, licensed-disclosure, confidence-floor, halted-instrument-gate,
+     * Deterministically register a ISIC-6311 concept node from the official codebook.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: publishAggregatedQuote.Params,
+      args: registerConceptNode.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<publishAggregatedQuote.Params>,
+      args: ReadonlyArray<registerConceptNode.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Creates a new QuoteRecord by running the seven-check governor pipeline (rbac, tolerance-gate, source-provenance-gate, licensed-disclosure, confidence-floor, halted-instrument-gate,
+ * Deterministically register a ISIC-6311 concept node from the official codebook.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"double">} askPrice
- * @param {ActionParam.PrimitiveType<"double">} bidPrice
- * @param {ActionParam.PrimitiveType<"double">} [confidenceScore]
+ * @param {ActionParam.PrimitiveType<"string">} canonicalLabel
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} classificationCode
+ * @param {ActionParam.PrimitiveType<"string">} conceptNodeId
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} instrumentId
- * @param {ActionParam.PrimitiveType<"double">} [lastPrice]
- * @param {ActionParam.PrimitiveType<"integer">} [sourceCount]
+ * @param {ActionParam.PrimitiveType<"integer">} hierarchyDepth
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [parentConceptCode]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} [schemeEntryId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface publishAggregatedQuote extends ActionDefinition<publishAggregatedQuote.Signatures> {
+export interface registerConceptNode extends ActionDefinition<registerConceptNode.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'publishAggregatedQuote';
-    description: 'Creates a new QuoteRecord by running the seven-check governor pipeline (rbac, tolerance-gate, source-provenance-gate, licensed-disclosure, confidence-floor, halted-instrument-gate,';
-    displayName: 'Publish Aggregated Quote';
+    apiName: 'registerConceptNode';
+    description: 'Deterministically register a ISIC-6311 concept node from the official codebook.';
+    displayName: 'Register Concept Node';
     modifiedEntities: {
-      QuoteRecord: {
+      Isic6311ConceptNode: {
         created: true;
         modified: false;
       };
     };
-    parameters: publishAggregatedQuote.ParamsDefinition;
-    rid: 'ri.action.publish-aggregated-quote';
+    parameters: registerConceptNode.ParamsDefinition;
+    rid: 'ri.action.register-concept-node';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'publish-aggregated-quote';
+    unsanitizedApiName: 'register-concept-node';
 
-    signatures: publishAggregatedQuote.Signatures;
+    signatures: registerConceptNode.Signatures;
   };
-  apiName: 'publishAggregatedQuote';
+  apiName: 'registerConceptNode';
   type: 'action';
-  unsanitizedApiName: 'publish-aggregated-quote';
+  unsanitizedApiName: 'register-concept-node';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const publishAggregatedQuote: publishAggregatedQuote = {
-  apiName: 'publishAggregatedQuote',
+export const registerConceptNode: registerConceptNode = {
+  apiName: 'registerConceptNode',
   type: 'action',
-  unsanitizedApiName: 'publish-aggregated-quote',
+  unsanitizedApiName: 'register-concept-node',
   osdkMetadata: $osdkMetadata,
 };
